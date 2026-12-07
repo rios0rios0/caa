@@ -40,9 +40,7 @@ assignment). Sorts are in place: they mutate and return the input array, and `de
   `Main`. Moving the `analysis` sizes or the 625→20 000 scaling breaks comparability with
   the published numbers.
 - Print through `Console` (and `Array.printArray`), not raw `System.out`, in algorithm and
-  demo code; `Colorize` is package-private to `utils`.
-- CI (`.github/workflows/default.yaml`) delegates to
-  `rios0rios0/pipelines/.github/workflows/maven-library.yaml@main`.
+  demo code; `Colorize.setColor` is package-private to `utils`.
 
 See `.github/copilot-instructions.md` for the full file map, the per-algorithm complexity
 table, and troubleshooting notes; the shared engineering standards are the

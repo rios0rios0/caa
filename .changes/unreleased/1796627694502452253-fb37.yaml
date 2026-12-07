@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'corrected the `Colorize` visibility note, the mean-not-median description of `analysis()`, and the Java 8 and dependency-free conflicts in the code-review skill across `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `README.md`'
+time: '2026-12-07T07:14:54.502357813Z'

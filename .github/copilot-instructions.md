@@ -105,7 +105,7 @@ Sort (interface)
 - **`DefaultSort` abstract class** – provides the benchmarking infrastructure shared by all algorithms:
   - `instructions` counter with `inc(n)` to accumulate operations and `setInstructions(0)` to reset.
   - `demo(bestCase, worstCase)` – runs best/worst case inputs, prints results, then runs scaling tests from 625 to 20 000 elements (doubling each step).
-  - `analysis(times)` – runs `times` (default 50) iterations across 6 array sizes (5, 10, 50, 100, 1 000, 10 000), computing the median instruction count per size.
+  - `analysis(times)` – runs `times` (default 50) iterations across 6 array sizes (5, 10, 50, 100, 1 000, 10 000), and prints the mean instruction count per size (the sum in `performance` divided by `times`; the printed label says "Median").
   - `performance` map (`LinkedHashMap<Integer, Float>`) accumulates instruction counts per array size across iterations.
 - Each algorithm overrides `sort(int[])`, resets with `setInstructions(0)`, and calls `inc(n)` inside every primitive operation to count instructions. Sorts are in place: they mutate and return the input array.
 
