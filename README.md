@@ -16,7 +16,7 @@ A collection of classic sorting algorithms implemented in Java 8 with a built-in
 - **Instruction Counting** -- every algorithm tracks the exact number of primitive operations via an `inc(n)` counter, allowing direct comparison of computational cost
 - **Best/Worst Case Demonstration** -- the `demo()` method runs each algorithm with pre-defined best-case and worst-case inputs, printing the sorted output and instruction count
 - **Scaling Analysis** -- `demo()` also runs each algorithm with random arrays of doubling sizes (625, 1250, 2500, 5000, 10000, 20000 elements) to observe growth behavior
-- **Statistical Benchmarking** -- the `analysis()` method runs 50 iterations across array sizes of 5, 10, 50, 100, 1000, and 10000 elements, computing the median instruction count per size
+- **Statistical Benchmarking** -- the `analysis()` method runs 50 iterations across array sizes of 5, 10, 50, 100, 1000, and 10000 elements, printing the mean instruction count per size (labelled "Median" in the output)
 - **Random Array Generation** -- `Array.generateArray(size)` creates arrays with random integers in the range `[0, size*10)` using `java.util.Random` with `OptionalInt` streams
 - **Colorized Console Output** -- ANSI escape code-based colored output (green for success, blue for info, red for errors) via a `Colorize` utility with support for bold, italic, and underline formatting
 - **Maven Build** -- standard Maven project structure with `maven-assembly-plugin` for building a self-contained JAR with dependencies
@@ -102,7 +102,7 @@ Sort (interface)
 
 - `instructions` counter with `inc(n)` to add n operations and `setInstructions(0)` to reset
 - `demo(bestCase, worstCase)` -- runs both cases, prints results, then scales from 625 to 20000 elements
-- `analysis(times)` -- runs `times` iterations (default 50) across 6 array sizes, computing median instruction counts
+- `analysis(times)` -- runs `times` iterations (default 50) across 6 array sizes, printing the mean instruction count per size
 - `performance` map (`LinkedHashMap<Integer, Float>`) accumulates instruction counts per array size across iterations
 
 ## Installation

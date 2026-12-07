@@ -78,7 +78,7 @@ them before the generic ones.
 - **Sorts are in place:** every algorithm mutates and returns the caller's array, and `demo()`/`analysis()` rely on handing each `sort` call a fresh array. Flag a change that reuses one input array across counted runs, or a new algorithm that departs from the in-place contract without saying so.
 - **Correctness needs the boundary cases**: empty array, single element, already sorted, reverse sorted, all-equal elements, and negative values (radix sort in particular). A new algorithm without them is incomplete.
 - **Do not change the analysis parameters casually** — `analysis(times)` defaults to 50 iterations across sizes 5, 10, 50, 100, 1 000, 10 000, and `demo` scales from 625 to 20 000 by doubling. Published numbers stop being comparable if these move.
-- Console output goes through `Console` (and `Array.printArray`), not raw `System.out` scattered through the algorithms; `Colorize` is package-private to `utils`.
+- Console output goes through `Console` (and `Array.printArray`), not raw `System.out` scattered through the algorithms; `Colorize.setColor` is package-private to `utils`.
 - Recursive implementations (heapify, quicksort) need a stated depth bound or an argument for why the input size cannot overflow the stack.
 
 ### Commands a reviewer should be able to quote
@@ -99,10 +99,12 @@ See [Java Conventions](https://github.com/rios0rios0/guide/wiki/Java-Conventions
   pattern for commands, controllers, services, repositories, and mappers.
 - Entities stay framework-agnostic; persistence and transport annotations belong on the
   models and DTOs of the infrastructure layer.
-- Logging goes through SLF4J with `{}` placeholders — never string concatenation, never
-  `System.out.println` or `printStackTrace()`.
-- Prefer records for immutable data and `Optional` over returning `null`; never use raw
-  generic types or `Object` as a catch-all parameter.
+- This project has no logging framework and no runtime dependencies (do not ask for SLF4J):
+  output goes through `Console`, never raw `System.out.println` outside `utils` and never
+  `printStackTrace()`.
+- Prefer classes with `final` fields for immutable data (records need Java 16; this project
+  is Java 8) and `Optional` over returning `null`; never use raw generic types or `Object` as
+  a catch-all parameter.
 - Catch the narrowest exception that can be thrown; an empty `catch` block, or one that only
   prints, is a finding.
 - Formatting is Google Java Format via Spotless; Checkstyle and PMD findings are fixed, not
