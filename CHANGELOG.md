@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-09
+
+### Changed
+
+- corrected the `Colorize` visibility note, the mean-not-median description of `analysis()`, and the Java 8 and dependency-free conflicts in the code-review skill across `AGENTS.md`, `.github/copilot-instructions.md`, `.github/skills/code-review/SKILL.md`, and `README.md`
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.3.5] - 2026-11-16
 
 ### Changed
