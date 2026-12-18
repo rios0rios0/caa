@@ -47,6 +47,7 @@ public class QuickSort extends DefaultSort {
         return new int[]{};
     }
 
+    @Override
     public int[] sort(int[] array) {
         setInstructions(0);
         return sort(array, 0, (array.length - 1));

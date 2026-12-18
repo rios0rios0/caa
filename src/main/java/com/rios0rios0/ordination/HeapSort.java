@@ -36,6 +36,7 @@ public class HeapSort extends DefaultSort {
         }
     }
 
+    @Override
     public int[] sort(int array[]) {
         setInstructions(0);
         int total = array.length;

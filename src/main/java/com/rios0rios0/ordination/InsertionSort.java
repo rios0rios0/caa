@@ -8,6 +8,7 @@ package com.rios0rios0.ordination;
  */
 public class InsertionSort extends DefaultSort {
 
+    @Override
     public int[] sort(int array[]) {
         setInstructions(0);
         inc(1);
