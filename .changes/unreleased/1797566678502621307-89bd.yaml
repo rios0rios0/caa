@@ -1,0 +1,3 @@
+kind: 'Fixed'
+body: 'fixed the failing CodeQL `sast:codeql` job by annotating the `sort` implementations of `HeapSort`, `InsertionSort`, `QuickSort`, and `RadixSort` with `@Override`, which the `java/missing-override-annotation` query of the `security-and-quality` suite reported'
+time: '2026-12-18T04:04:38.502482754Z'

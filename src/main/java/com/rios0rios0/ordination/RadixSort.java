@@ -58,6 +58,7 @@ public class RadixSort extends DefaultSort {
         }
     }
 
+    @Override
     public int[] sort(int array[]) {
         setInstructions(0);
         int max = max(array);
