@@ -11,6 +11,7 @@ caa/
 ├── .changes/
 │   └── unreleased/               # chlog fragments (CHANGELOG.md is generated from these)
 ├── .github/
+│   ├── CODEOWNERS                # @rios0rios0 owns every path (code-owner review required)
 │   ├── copilot-instructions.md
 │   ├── skills/
 │   │   └── code-review/SKILL.md  # repo-tailored code-review skill
@@ -112,7 +113,7 @@ Sort (interface)
 ### Utilities
 
 - **`Array`** – generates random integer arrays with values in `[0, size*10)` using `java.util.Random` and `OptionalInt` streams.
-- **`Colorize`** – builds ANSI escape sequences supporting bold, italic, underline, and colors (green, blue, red).
+- **`Colorize`** – builds ANSI escape sequences supporting bold, italic, underline, and the colors in `Colorize.Params` (`Console` uses green, red, blue, brown, and gray).
 - **`Console`** – provides `showMsgSuccess()`, `showMsgError()`, and `showMsgInfo()` wrappers (plus `showSyn()`, `showAck()`, and plain `showMsg()`) that print colorized messages to stdout.
 
 ## Sorting Algorithms
