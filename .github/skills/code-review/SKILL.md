@@ -95,10 +95,9 @@ See [Java Conventions](https://github.com/rios0rios0/guide/wiki/Java-Conventions
 [Java Logging](https://github.com/rios0rios0/guide/wiki/Java-Logging), and
 [Formatting and Linting](https://github.com/rios0rios0/guide/wiki/Java-Formatting-and-Linting).
 
-- `PascalCase` for classes, `camelCase` for methods and fields; the `<Operation><Entity>`
-  pattern for commands, controllers, services, repositories, and mappers.
-- Entities stay framework-agnostic; persistence and transport annotations belong on the
-  models and DTOs of the infrastructure layer.
+- `PascalCase` for classes, `camelCase` for methods and fields. This project has no
+  controllers, services, repositories, entities, or DTOs, so the guide's layer-naming and
+  infrastructure-annotation rules have nothing to apply to.
 - This project has no logging framework and no runtime dependencies (do not ask for SLF4J):
   output goes through `Console`, never raw `System.out.println` outside `utils` and never
   `printStackTrace()`.
@@ -134,11 +133,8 @@ See [Tests](https://github.com/rios0rios0/guide/wiki/Tests).
 ### Rules that hold for every test in this repository
 
 - **BDD blocks are mandatory.** Every test body carries `// given` / `// when` / `// then`
-  (`# given` / `# when` / `# then` in Python) delimiting preconditions, the action, and the
-  assertions. A test without them is a finding.
-- **Descriptions follow the layer.** Commands: `"should call <listener> when …"`.
-  Controllers: `"should respond <HTTP_STATUS> when …"`. Services and repositories:
-  `"should … when …"`, with at least one success and one failure case per public method.
+  delimiting preconditions, the action, and the assertions. A test without them is a finding.
+- **Descriptions** follow `"should … when …"`.
 - **Mock libraries are banned** — the category, not just the names: `testify/mock`,
   `golang/mock`, `mockery`, `go-sqlmock`, `httpmock`, `gock`, Mockito, EasyMock, PowerMock,
   `unittest.mock`, `pytest-mock`, `responses`, `requests-mock`, `jest.mock()` module mocking,
@@ -146,10 +142,6 @@ See [Tests](https://github.com/rios0rios0/guide/wiki/Tests).
   in-memory implementations hold state, and a spy that records calls is used only when
   nothing observable exists. Reaching for a mock library almost always means a port is
   missing — extract the interface the consumer needs instead.
-- **Driver-level and transport-level mocks are the worst case.** SQL and HTTP behaviour is
-  proven against the real thing: a real database with the real migrations for stores, a real
-  local test server for outbound clients. Those are not mocks; they are real implementations
-  under test control.
 - **Builders construct test data.** Complex entities and DTOs come from builders, not from
   long literal structs repeated across files.
 - A test deleted, skipped, or weakened to make a change pass is a Critical finding.
